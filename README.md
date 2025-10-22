@@ -1,14 +1,12 @@
 <div align="center">
 <img src="public/icon-128.png" alt="logo"/>
-<h1> Minimalist Chrome/Firefox Extension Boilerplate with<br/>React + Vite + TypeScript + TailwindCSS</h1>
+<h1> Brainzy - AI Study Assistant</h1>
 
 <h5>
-This template repository is a side product of my Chrome Extension <a target="_blank" rel="noopener noreferrer" href="https://chrome.google.com/webstore/detail/supatabs/icbcnjlaegndjabnjbaeihnnmidbfigk">Supatabs</a>.
+AI-powered study tools with on-device and cloud processing for privacy
 <br />
-If you tend to have tons of tabs open, or are a OneTab user, make sure to check it out <a target="_blank" rel="noopener noreferrer" href="https://chrome.google.com/webstore/detail/supatabs/icbcnjlaegndjabnjbaeihnnmidbfigk">here</a>!
+Built with Chrome AI capabilities and Firebase fallback for comprehensive study assistance
 </h5>
-
-<h5>Supatabs is an example and showcase of what you can develop with this template. (anything you want, really 🚀)</h5>
 
 </div>
 
@@ -40,11 +38,21 @@ well with this template. [Check it out here](https://gist.github.com/JohnBra/c81
 - [React 19](https://reactjs.org/)
 - [TypeScript](https://www.typescriptlang.org/)
 - [Tailwind CSS 4](https://tailwindcss.com/)
+- [Chrome AI Integration](https://developer.chrome.com/docs/ai/get-started) - On-device AI processing
+- [Firebase Vertex AI](https://firebase.google.com/products/vertex-ai) - Cloud AI fallback
 - [i18n (optional)](https://developer.chrome.com/docs/extensions/reference/api/i18n)
 - [Cross browser development with polyfill (optional)](https://github.com/mozilla/webextension-polyfill?tab=readme-ov-file#basic-setup-with-module-bundlers)
 - [ESLint](https://eslint.org/)
 - [Chrome Extension Manifest Version 3](https://developer.chrome.com/docs/extensions/mv3/intro/)
 - [Github Action](https://github.com/JohnBra/vite-web-extension/actions/workflows/ci.yml) to build and zip your extension (manual trigger)
+
+### AI Capabilities
+- **Language Model**: Text generation and conversation
+- **Summarizer**: Intelligent content summarization
+- **Writer**: AI-powered content creation
+- **Rewriter**: Text rewriting and improvement
+- **Multimodal**: Text + image analysis
+- **Privacy-first**: On-device processing when possible
 
 ## Usage <a name="usage"></a>
 
@@ -66,6 +74,120 @@ source files. Changing the source files will refresh the corresponding
 
 To create an optimized production build, run `yarn build[:chrome|:firefox]`, or
 `npm run build[:chrome|:firefox]`.
+
+#### Firebase AI Logic Setup
+
+This extension uses **Firebase AI Logic** with hybrid inference for advanced AI capabilities:
+
+1. **Install Firebase SDK**:
+   ```bash
+   npm install firebase
+   ```
+
+2. **Firebase Setup**:
+   - Create a Firebase project at [https://console.firebase.google.com](https://console.firebase.google.com)
+   - Enable **Vertex AI API** in your Firebase project
+   - Copy `.env.example` to `.env` and fill in your Firebase credentials
+   - Update the configuration in `src/config/firebase-config.js` with your credentials
+
+3. **Hybrid Inference Modes**:
+   - **PREFER_ON_DEVICE**: Try Chrome AI first, fallback to Firebase
+   - **ONLY_ON_DEVICE**: Chrome AI only (requires Chrome 139+)
+   - **PREFER_IN_CLOUD**: Try Firebase first, fallback to Chrome AI
+   - **ONLY_IN_CLOUD**: Firebase only
+
+#### Using Firebase AI Logic Features
+
+The extension includes comprehensive Firebase AI Logic integration with hybrid inference:
+
+```javascript
+import aiProvider from './src/utils/ai-provider.js';
+
+// Initialize with specific inference mode
+const provider = new (aiProvider.constructor)({ inferenceMode: 'PREFER_ON_DEVICE' });
+await provider.initialize();
+
+// Generate text with hybrid inference
+const response = await aiProvider.prompt("Explain quantum computing");
+
+// Streaming responses (Firebase AI Logic only)
+const stream = await aiProvider.promptStream("Write a detailed explanation...");
+for await (const chunk of stream) {
+  console.log(chunk.text());
+}
+
+// Switch inference modes dynamically
+aiProvider.setInferenceMode('PREFER_IN_CLOUD');
+await aiProvider.initialize();
+
+// Check current capabilities
+const capabilities = aiProvider.getCapabilities();
+console.log('Streaming available:', capabilities.features.streaming);
+console.log('Hybrid inference:', capabilities.features.hybridInference);
+```
+
+#### On-Device AI Detection
+
+Based on Chrome's official samples, the extension now uses advanced detection patterns:
+
+```javascript
+import { AIProvider } from './src/utils/ai-provider.js';
+
+// Detect on-device AI capabilities
+const capabilities = await AIProvider.detectOnDeviceAI();
+console.log('Language Model:', capabilities.languageModel);
+console.log('Model Info:', capabilities.modelInfo);
+
+// Check specific AI APIs
+if (typeof self !== 'undefined' && 'LanguageModel' in self) {
+  const params = await self.LanguageModel.params();
+  console.log('Model parameters:', params);
+}
+```
+
+#### Chrome AI Patterns Used
+
+The implementation follows Chrome's official sample patterns:
+
+1. **Primary Detection**: `typeof self !== 'undefined' && 'LanguageModel' in self`
+2. **Model Parameters**: `LanguageModel.params()` for default settings
+3. **Session Creation**: Direct API calls without permissions
+4. **Availability Checking**: `.availability()` method for Summarizer/Writer/Rewriter
+5. **Multimodal Input**: Image bitmap conversion and structured prompts
+6. **Session Management**: Proper cleanup with `.destroy()` methods
+
+#### Testing Your Setup
+
+```javascript
+// Run comprehensive tests
+import { testChromeAIIntegration } from './src/utils/chrome-ai-test.js';
+await testChromeAIIntegration();
+
+// Test on-device detection
+import { detectOnDeviceAI } from './src/utils/chrome-ai-examples.js';
+await detectOnDeviceAI();
+```
+
+## 🎯 Implementation Highlights
+
+### **Privacy-First Architecture**
+- ✅ **On-device processing** when Chrome AI is available
+- ✅ **Automatic fallback** to Firebase AI Logic
+- ✅ **Zero permissions** required for Chrome AI (following samples)
+- ✅ **Session management** with proper cleanup
+
+### **Advanced Features**
+- 🔄 **Dynamic mode switching** between inference modes
+- 📡 **Real-time streaming** responses (Firebase only)
+- 🖼️ **Multimodal processing** with image analysis
+- 📊 **Model parameter detection** and optimization
+- 🧹 **Automatic cleanup** and memory management
+
+### **Study Assistant Capabilities**
+- 📚 **Content summarization** with context awareness
+- ✍️ **Content generation** and rewriting
+- 🎯 **Quiz generation** and concept explanation
+- 🔍 **Image analysis** for educational content
 
 #### Load your extension
 For Chrome

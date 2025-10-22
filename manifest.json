@@ -1,7 +1,8 @@
 {
   "manifest_version": 3,
-  "name": "name in manifest.json",
-  "description": "description in manifest.json",
+  "name": "Brainzy - AI Study Assistant",
+  "description": "AI-powered study tools with on-device and cloud processing for privacy",
+  "version": "1.0.0",
   "options_ui": {
     "page": "src/pages/options/index.html"
   },
@@ -18,8 +19,14 @@
     "128": "icon-128.png"
   },
   "permissions": [
-    "activeTab"
+    "activeTab",
+    "storage",
+    "scripting",
+    "sidePanel"
   ],
+  "background": {
+    "service_worker": "src/pages/background/index.ts"
+  },
   "content_scripts": [
     {
       "matches": [

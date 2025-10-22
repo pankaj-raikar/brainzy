@@ -2,6 +2,9 @@
 
 @theme {
     --animate-spin-slow: spin 20s linear infinite;
+    --color-success: #22c55e;
+    --color-info: #3b82f6;
+    --color-danger: #ef4444;
 
     @keyframes spin {
         to {

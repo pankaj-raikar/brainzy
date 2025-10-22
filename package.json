@@ -1,11 +1,11 @@
 {
-  "name": "vite-web-extension",
-  "version": "1.4.0",
-  "description": "A simple chrome & firefox extension template with Vite, React, TypeScript and Tailwind CSS.",
+  "name": "brainzy",
+  "version": "1.0.0",
+  "description": "AI-powered study tools with on-device and cloud processing for privacy",
   "license": "MIT",
   "repository": {
     "type": "git",
-    "url": "https://github.com/JohnBra/vite-web-extension.git"
+    "url": "https://github.com/pankaj-raikar/brainzy.git"
   },
   "scripts": {
     "build": "vite build --config vite.config.chrome.ts",
@@ -17,6 +17,7 @@
   },
   "type": "module",
   "dependencies": {
+    "firebase": "^12.4.0",
     "react": "^19.1.0",
     "react-dom": "^19.1.0",
     "webextension-polyfill": "^0.12.0"
@@ -37,13 +38,13 @@
     "eslint-plugin-import": "^2.32.0",
     "eslint-plugin-jsx-a11y": "^6.10.2",
     "eslint-plugin-react": "^7.37.5",
-    "eslint-plugin-react-hooks": "^5.2.0",
+    "slint-plugin-react-hooks": "^5.2.0",
     "fs-extra": "^11.3.0",
     "nodemon": "^3.1.10",
     "tailwindcss": "^4.1.8",
     "ts-node": "^10.9.2",
     "typescript": "^5.8.3",
-    "vite": "^6.3.5",
+    "vite": "^7.1.11",
     "vite-tsconfig-paths": "^5.1.4"
   }
 }
